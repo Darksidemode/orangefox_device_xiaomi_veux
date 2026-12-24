@@ -56,7 +56,7 @@ jobs:
           cd ~/fox_16.0
           source build/envsetup.sh
           export FOX_VARIANT="R12.0-${{ inputs.kernel_target }}"
-          lunch twrp_veux-eng
+          lunch twrp_veux-bp2a-eng
           mka adbd vendorbootimage
 
       - name: Upload artifact
