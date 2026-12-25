@@ -24,6 +24,15 @@ jobs:
           sudo apt-get clean
           df -h
 
+      - name: Add 12GB swap
+        run: |
+          sudo fallocate -l 12G /swapfile
+          sudo chmod 600 /swapfile
+          sudo mkswap /swapfile
+          sudo swapon /swapfile
+          free -h
+          df -h
+
       - name: Install dependencies
         run: |
           sudo apt-get update -qq
@@ -56,8 +65,9 @@ jobs:
           cd ~/fox_16.0
           source build/envsetup.sh
           export FOX_VARIANT="R12.0-${{ inputs.kernel_target }}"
+          export GOGC=50
           lunch twrp_veux-bp2a-eng
-          mka adbd vendorbootimage
+          mka -j2 adbd vendorbootimage
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
